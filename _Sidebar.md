@@ -4,6 +4,7 @@
 - [Configure your agent](https://github.com/guisam/Agent-Profiles/wiki#configure-your-agent)
 - [Evaluate and improve](https://github.com/guisam/Agent-Profiles/wiki#evaluate-and-improve)
 - [Guided skill evaluation](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation)
+- [Windows JobBench pilot](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot)
 - [Use and share profiles](https://github.com/guisam/Agent-Profiles/wiki#use-and-share-profiles)
 - [Troubleshoot](https://github.com/guisam/Agent-Profiles/wiki#troubleshoot)
 - [Technical reference](https://github.com/guisam/Agent-Profiles/wiki#technical-reference)

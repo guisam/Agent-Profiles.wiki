@@ -9,6 +9,11 @@ Start by copying the [assistant prompt](#ask-your-coding-assistant). The section
 below explain the choices it will help you make. This is an assistant-assisted
 workflow over the existing tools, not a new agent runner or an automatic tuner.
 
+For a concrete first scenario, the [prepared Windows JobBench pilot](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot)
+uses one technical-writing task and two models. Its native tool-access preflight
+must pass before task execution; keep its deployment differences and ungraded
+status separate from a full skill-improvement study.
+
 ## What you need
 
 - A trusted Agent Profiles checkout with dependencies available and Node 24.
@@ -249,5 +254,5 @@ identify unsupported/untested combinations and any remaining steps.
 
 Track this workflow in [issue #33](https://github.com/guisam/Agent-Profiles/issues/33).
 The guide provides the operator instructions; fixture checks and an integration
-smoke do not establish that two real models improve at code review. Retain that
+smoke do not establish that two real models improve at the selected role. Retain that
 live qualification separately, with explicit models, tasks, settings and outcomes.
