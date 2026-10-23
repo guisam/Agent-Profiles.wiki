@@ -25,7 +25,7 @@ Start with [Set up Agent Profiles with Harness²](https://github.com/guisam/Agen
 
 When you have a skill change to evaluate, use the [skill migration guide](https://github.com/guisam/Agent-Profiles/blob/main/docs/skill-migrations.md) for proposals, candidates, retained baseline/candidate comparisons, and explicit promotion. The [Harness² adapter reference](https://github.com/guisam/Agent-Profiles/blob/main/docs/hosts/harness2.md) covers mappings and evidence requirements.
 
-A simpler guided evaluate → improve → compare → adopt experience is **planned**, tracked in [issue #33](https://github.com/guisam/Agent-Profiles/issues/33). The existing guides describe the current workflow. A valid export alone does not establish that a skill improves a model's performance.
+Use the [assistant-assisted guided workflow](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation) for one copyable prompt covering evaluate → improve → compare → adopt, restoration, and a second model. The guide coordinates existing tools; the two-model live code-review example remains unqualified under [issue #33](https://github.com/guisam/Agent-Profiles/issues/33). A valid export alone does not establish that a skill improves a model's performance.
 
 ## Use and share profiles
 
