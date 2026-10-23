@@ -33,6 +33,11 @@ The current selected dataset revision is
 task and style reference, not the full dataset. Use Node 24, Python 3.12+, the
 pinned Harness² source checkout, and the prepared source checkout of Agent
 Profiles. No Linux runtime installation is needed for this Windows deployment.
+The launcher reads only `windows.sandbox` from the active Codex user
+`config.toml` and passes that selection explicitly while excluding unrelated
+user settings. Select a working native sandbox in your normal Codex session
+first; missing or unsupported selections stop before any model call. The chosen
+implementation is recorded in the run summary and command metadata.
 
 For Luna, use your existing ChatGPT/Codex login. For Strata, the prepared local
 provider uses `http://127.0.0.1:8080/v1`, advertises
@@ -57,11 +62,12 @@ unexpected versions or different managed baseline bytes between the models.
 
 ## Run from your own PowerShell session
 
-The initial nested Codex probes in the coding-agent environment could contact
-both models, but the executor refused even a file-read shell command under its
-policy. A plain `READY` response is not sufficient evidence that a task can run.
-Use your ordinary terminal so the execution follows your normal Codex policy;
-do not add approval-bypass flags or disable rules to make the probe pass.
+The original launcher omitted the configured Windows sandbox while ignoring
+user settings, causing even a file-read probe to be refused. The corrected
+launcher carries forward the configured sandbox implementation. A plain `READY`
+response is not sufficient evidence that a task can run. Use your ordinary
+terminal with a working native sandbox; do not add approval-bypass flags or
+disable rules to make the probe pass.
 
 ```powershell
 py -3 -B integrations/harness2/jobbench_pilot.py --root 'C:\path\to\prepared-pilot' --run
@@ -90,12 +96,35 @@ rejected `Get-Content readiness.txt` with `blocked by policy`. Neither task
 rollout started and no grading occurred. Running outside the coordinating
 agent did not resolve the refusal.
 
-The saved user rules had no matching rule for the rejected command. The launcher
-uses `--ignore-user-config`; the normal user configuration selects a Windows
-sandbox implementation. An omitted sandbox setting is a hypothesis, not a
-confirmed cause. Compare a normal interactive Codex session's harmless file-read
-result and approval behavior before changing the launcher. Preserve the failed
-run, and do not disable sandboxing or add blanket allow rules.
+The owner then reported a successful file read from a normal interactive Codex
+session. Retaining the existing `windows.sandbox` selection in the corrected
+launcher produced successful shell-read events for both models in run
+`20261023T181934Z-5edcde`. Both then completed all four task deliverables with
+unchanged inputs and harnesses. No saved security settings or allow rules were
+changed. Preserve the failed attempt as diagnostic evidence, rather than a task
+score.
+
+| Baseline | Deliverables | Output size | Approximate task time |
+| --- | --- | ---: | ---: |
+| Luna (`gpt-6-luna`) | 4/4 | 26,337 bytes | 105 seconds |
+| Strata (`qwen3.8-flash-next-iq2_xs`) | 4/4 | 88,465 bytes | 524 seconds |
+
+Times come from command/event file timestamps and exclude preflight. Output
+bytes are not token counts. Strata's unknown-model metadata and model-catalog
+warnings remain a compatibility limitation.
+
+An initial coordinator review against the supplied rubric found unsupported
+legacy-header examples in both outputs. Luna also missed a pagination constraint
+and usage-endpoint version attribution. Strata contradicted the parallel-auth
+transition in its troubleshooting guide, exposed internal issue references,
+invented webhook-validation behavior, and supplied a bulk example that silently
+truncates inputs over 1,000 records. The separate local `review.md` retains the
+findings and evidence; original outputs remain unchanged.
+
+This is a non-blinded rubric-guided content review, not the stock JobBench
+judge or a calibrated weighted score. The original result remains
+`completed-ungraded`; formal judging, baseline/candidate pairs and held-out
+qualification have not run. Neither model's output is ready to publish as-is.
 
 The final line prints a new `runs/<timestamp-and-suffix>/summary.json` path.
 Each model has separate events, stderr, last-message output, command metadata and

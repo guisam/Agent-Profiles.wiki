@@ -22,9 +22,11 @@ For an incompatible configuration change, include the affected old and new forma
 
 ## Source update: 0.1.0 to 0.2.0
 
-The working 0.2.0 source adds the [assistant-assisted guided evaluation workflow](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation). This is a feature version bump; the package remains unpublished. The guide uses the existing CLI and bridge and does not add a runner or alter configuration YAML, managed locks, packages, stamps, plans, results, or promotion formats. No schema migration is required for this update.
+The working 0.2.0 source adds the [assistant-assisted guided evaluation workflow](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation) and a bounded external [Windows JobBench pilot launcher](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot). This is a feature version bump; the package remains unpublished. The workflow uses the existing CLI and bridge without altering configuration YAML, managed locks, packages, stamps, plans, results, or promotion formats. No schema migration is required for this update.
 
-Keep project configuration, pins and retained evidence. When using a packed source build, rebuild and deliberately install the new `agent-profiles-0.2.0.tgz` artifact after its package checks; changing a source checkout does not upgrade an installed copy. Start the guided flow with read-only inspection. Paid runs and adoption still require their own explicit decisions, and two-model live review-quality qualification is pending.
+Keep project configuration, pins and retained evidence. When using a packed source build, rebuild and deliberately install the new `agent-profiles-0.2.0.tgz` artifact after its package checks; changing a source checkout does not upgrade an installed copy. Start the guided flow with read-only inspection. Paid runs and adoption still require their own explicit decisions. The two-model baseline pilot completed; candidate improvement and held-out qualification remain pending.
+
+For the Windows pilot, first confirm a working native sandbox in your normal Codex session. The launcher retains the existing `windows.sandbox` selection from the active user configuration while excluding unrelated settings. It refuses missing or unsupported selections before model calls. Keep old failed attempts and create a new run after updating the launcher; do not disable sandboxing or add blanket allow rules. Follow the pilot guide for its exact runtime pins and artifact checks.
 
 ## Beta releases
 
