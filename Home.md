@@ -2,7 +2,7 @@
 
 Agent Profiles selects additional instructions by model and role, so an agent receives context relevant to its job. Use this wiki to find the right setup guide, configure skills, and learn how to evaluate a change.
 
-The linked repository guides are the source of truth. They track the current `main` branch; this wiki provides navigation rather than a second copy of those guides.
+Repository guides are the source of truth. This wiki provides navigation and maintained copies of workflow guides. Links to `main` follow committed source; the versioning page distinguishes unpublished working-source additions.
 
 ## Start here
 
@@ -20,6 +20,15 @@ Your first goal is a working configuration for one model and one role. Inspect t
 - [Check the selected context](https://github.com/guisam/Agent-Profiles/blob/main/docs/proof.md): inspect what Agent Profiles supplies and understand the measurement boundary.
 
 ## Evaluate and improve
+
+For a guided role or basic/premium service decision, start with
+[Qualify an agent](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification).
+Its starting prompt helps you set requirements, use the existing evaluation
+tools, retain a qualification report and choose adoption explicitly. The
+[report template](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification-report-template)
+and [worked pilot report](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification-pilot)
+show how incomplete evidence stays unqualified. This is an assistant-assisted
+workflow; it does not provide a queue, billing or automatic certification.
 
 Start with [Set up Agent Profiles with Harness²](https://github.com/guisam/Agent-Profiles/blob/main/docs/harness2.md). Its starter captures, verifies, and exports a small harness without model credentials.
 

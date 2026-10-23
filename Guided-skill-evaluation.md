@@ -1,5 +1,9 @@
 # Evaluate and improve a role's skill with your coding assistant
 
+If you are deciding whether agents can serve a basic or premium role, start with
+[Qualify an agent](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification). It adds a small requirements intake
+and a retained qualification report around the evaluation steps here.
+
 Use this workflow to compare a skill change for one model and role, decide whether
 to keep it, and repeat for a second model. Your coding assistant prepares the
 artifacts and explains the results; you do not need to write migration or
@@ -37,7 +41,8 @@ start a search. If none fits your tasks, stop at preparation and explain the gap
 
 ## 1. Choose one job and inspect its context
 
-For a first experiment, use the `reviewer` role and one code-review skill. Choose
+Choose one role matching your job and one skill to improve, for example
+`technical-writer` with a documentation skill or `reviewer` with a review skill. Choose
 two installed models using their exact provider/model IDs, not names such as
 "Opus" or "Qwen" alone. Choose one first; the second is a separate experiment.
 
@@ -53,7 +58,8 @@ enforce host permissions or tool isolation.
 
 ## 2. Agree on tasks and a budget
 
-Choose examples of the reviewer's real work. Begin with a small suite:
+Choose examples of the selected role's real work. The review examples below
+illustrate the split; use job-specific tasks for other roles. Begin with a small suite:
 
 | Set | Example purpose | Who may see it |
 | --- | --- | --- |
@@ -192,12 +198,11 @@ Use its existing Node CLI and Harness² bridge; do not add a runner or wizard.
 Project: <absolute path>
 Agent Profiles checkout: <absolute path>
 Harness² checkout: <absolute path>
-Role: reviewer
+Role: <the job's role or help me select one>
 Skill to improve: <binding or help me select one>
 Host: <Codex or OpenCode>
 Models: <two exact provider/model IDs or help me select them>
-Goal: improve useful review findings without losing known coverage or
-inventing findings on clean changes.
+Goal: <the job's quality requirements, existing coverage and unacceptable failures>
 
 Read the guide and linked local references before preparing artifacts. Inspect
 the project read-only. Show selected context, required tools, compatibility

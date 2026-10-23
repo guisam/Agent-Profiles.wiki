@@ -40,7 +40,7 @@ package checks; the experiment is not a reason to replace a working installation
 
 ## Source patch: 0.2.2
 
-The working package version is now `0.2.2`, still unpublished. This patch records
+The unpublished `0.2.2` source patch records
 the explicitly authorized twenty-minute Strata follow-up. The candidate finished
 all four documents but retained content defects; it was not adopted. The longer
 limit applies only to that retained experiment driver. Normal pilot defaults,
@@ -49,8 +49,26 @@ required. Keep earlier experiment evidence. If deliberately rebuilding the
 unpublished package, select `agent-profiles-0.2.2.tgz` and verify its metadata;
 recording this experiment does not require replacing a working installation.
 
+## Source feature: 0.3.0
+
+The working package version is `0.3.0`, still unpublished. The new
+[agent qualification workflow](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification)
+adds a starting prompt, requirements intake, report template and worked pilot
+report around the existing evaluation and adoption tools. It introduces no new
+CLI command, configuration schema, native plan/results format or automatic
+qualification engine. No configuration migration or skill adoption is required.
+
+Keep existing project configuration, package pins, evidence and installed skills.
+Use the new guide directly from a trusted source checkout. If deliberately
+rebuilding the package, select `agent-profiles-0.3.0.tgz` and check its metadata;
+changing this checkout does not update an installed copy. Start a new report
+beside retained evidence rather than rewriting old results or assuming an old
+pilot now meets a service tier. Basic/premium labels remain report/client labels,
+not new YAML selectors. Live novice-path and full service qualification are still
+pending; published examples do not qualify either pilot model.
+
 ## Beta releases
 
-The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.2.2`, unpublished; this policy documentation does not announce a release or a configuration migration.
+The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.3.0`, unpublished; this policy documentation does not announce a release or a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).
