@@ -82,6 +82,21 @@ behavior; the launcher does not certify complete runtime isolation.
 
 ## Inspect the result
 
+### Recorded pilot status
+
+The owner-terminal attempt `20261023T181113Z-640e19` on October 23, 2026 ended
+with `preflight-blocked`. Both models contacted their providers, but Codex
+rejected `Get-Content readiness.txt` with `blocked by policy`. Neither task
+rollout started and no grading occurred. Running outside the coordinating
+agent did not resolve the refusal.
+
+The saved user rules had no matching rule for the rejected command. The launcher
+uses `--ignore-user-config`; the normal user configuration selects a Windows
+sandbox implementation. An omitted sandbox setting is a hypothesis, not a
+confirmed cause. Compare a normal interactive Codex session's harmless file-read
+result and approval behavior before changing the launcher. Preserve the failed
+run, and do not disable sandboxing or add blanket allow rules.
+
 The final line prints a new `runs/<timestamp-and-suffix>/summary.json` path.
 Each model has separate events, stderr, last-message output, command metadata and
 workspace artifacts. Successful task runs also have four Markdown deliverables,
