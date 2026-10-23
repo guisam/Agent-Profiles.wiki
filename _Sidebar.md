@@ -6,6 +6,7 @@
 - [Use and share profiles](https://github.com/guisam/Agent-Profiles/wiki#use-and-share-profiles)
 - [Troubleshoot](https://github.com/guisam/Agent-Profiles/wiki#troubleshoot)
 - [Technical reference](https://github.com/guisam/Agent-Profiles/wiki#technical-reference)
+- [Versioning and upgrades](https://github.com/guisam/Agent-Profiles/wiki/Versioning-and-upgrades)
 
 ---
 
