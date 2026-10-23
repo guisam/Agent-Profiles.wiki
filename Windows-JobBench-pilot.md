@@ -180,5 +180,31 @@ failed-arm forensic hashes and separate `review.md` before testing another
 version. A next candidate should be smaller rather than silently extending
 this attempt's deadline.
 
+### Twenty-minute follow-up
+
+The maintainer explicitly requested more time for the same candidate. Fresh run
+`20261023T212200Z-25fcaa` used a 1,200-second task limit and completed all four
+documents in approximately **691 seconds (11 minutes 31 seconds)**, excluding
+preflight. All task/reference and harness integrity checks passed, and retained
+output hashes verified. This was a fresh candidate-only attempt, not a resumed
+partial rollout or a new equal-budget control comparison. The original
+ten-minute failure remains unchanged; the normal pilot default is still ten
+minutes.
+
+The longer limit was enough for this attempt to finish. Content review found
+mixed results: the complete set omitted the checked internal issue and excluded
+SDK markers, and offline fake-transport checks verified chunking at 0, 1, 1,000
+and 1,001 records plus retrying the same chunk after 429. No API was contacted.
+However, the documents incorrectly labeled confirmed parallel-auth support as
+unknown, still invented a legacy-header name, and assumed an undocumented
+signature format. A separate offline check confirmed that the migration's sync
+helper rejects the endpoint's valid `202` success response.
+
+Keep this candidate unadopted. Completion under the exploratory twenty-minute
+budget is established for one attempt; improved deliverable quality and held-out
+qualification are not. The run retains a separate `review.md`, the exact runner,
+and reproducible offline example checks. The installed skill and active project
+assignments were unchanged.
+
 Continue with the [guided evaluation workflow](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation) when ready
 to split tuning and held-out tasks and compare each model's baseline/candidate.

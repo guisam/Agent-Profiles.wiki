@@ -30,7 +30,7 @@ For the Windows pilot, first confirm a working native sandbox in your normal Cod
 
 ## Source patch: 0.2.1
 
-The working package version is now `0.2.1`, still unpublished. This patch records
+The unpublished `0.2.1` source patch records
 the Strata verification-skill experiment and its negative completion result; it
 does not install the candidate or change application behavior or configuration
 schemas. Existing project configuration, package pins and retained experiments
@@ -38,8 +38,19 @@ remain valid. No migration or skill adoption is required. If rebuilding the
 unpublished package, deliberately select `agent-profiles-0.2.1.tgz` and run its
 package checks; the experiment is not a reason to replace a working installation.
 
+## Source patch: 0.2.2
+
+The working package version is now `0.2.2`, still unpublished. This patch records
+the explicitly authorized twenty-minute Strata follow-up. The candidate finished
+all four documents but retained content defects; it was not adopted. The longer
+limit applies only to that retained experiment driver. Normal pilot defaults,
+installed skills and configuration schemas are unchanged, so no migration is
+required. Keep earlier experiment evidence. If deliberately rebuilding the
+unpublished package, select `agent-profiles-0.2.2.tgz` and verify its metadata;
+recording this experiment does not require replacing a working installation.
+
 ## Beta releases
 
-The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.2.1`, unpublished; this policy documentation does not announce a release or a configuration migration.
+The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.2.2`, unpublished; this policy documentation does not announce a release or a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).

@@ -29,6 +29,8 @@ Use the [assistant-assisted guided workflow](https://github.com/guisam/Agent-Pro
 
 The first [Strata verification-skill trial](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot#strata-verification-step-experiment) did not qualify for adoption: the fresh control completed four documents, while the candidate timed out with two partial documents and retained unsupported examples. Keep that candidate unadopted.
 
+A later [twenty-minute follow-up](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot#twenty-minute-follow-up) finished in about 11 minutes 31 seconds with all four documents. It still contained confirmed content defects, so completion alone did not qualify the skill for adoption.
+
 ## Use and share profiles
 
 - [Share a configuration with presets](https://github.com/guisam/Agent-Profiles/blob/main/docs/presets.md).
