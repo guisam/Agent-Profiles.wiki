@@ -138,11 +138,47 @@ given successful completion attribution.
 files with unchanged inputs. It does **not** establish factual correctness or a
 winner. Return the printed summary path to the coordinating assistant for review
 and a separately recorded, common grading procedure. The stock Linux judge has
-not run, no candidate is published, and promotion is not authorized by this pilot.
+not run, baseline rollouts do not publish candidates, and promotion is not
+authorized by this pilot.
 
 If a model/server/executor changes, retain the old evidence and prepare a fresh
 pilot directory with the new exact identities. No configuration schema migration
 is introduced by this launcher.
+
+## Strata verification-step experiment
+
+Run `20261023T191152Z-06b1ba` tested a candidate adding a source fact list,
+cross-document consistency checks, audience filtering and lossless-example
+checks to the documentation skill. Native proposal acceptance and candidate
+publication occurred only in an isolated evaluation project/store. The installed
+skill and active project assignments were unchanged.
+
+Native migration selects the skill as required, composing its text into
+`AGENTS.md` as well as retaining `SKILL.md`. The earlier on-demand baseline
+therefore could not serve as the matched control. Both new arms used required
+loading; preparation verified that the skill source and its generated
+composition were the only rendered changes.
+
+| Strata arm | Result | Deliverables | Task time |
+| --- | --- | --- | --- |
+| Fresh control | Completed; integrity verified | 4/4 | Approximately 361 seconds |
+| Verification candidate | Timed out | 2/4 partial | Stopped at 600 seconds |
+
+The candidate built a fact list and recognized the unknown legacy header, yet
+still used an invented header in copyable examples. It also retained an
+unsupported webhook-validation claim. Its chunking example was more careful
+about processing or reporting records, but that partial observation does not
+establish a completed-task improvement. No internal issue ID was found in the
+two candidate files inspected; the missing troubleshooting and release-note
+documents prevent a complete audience-filtering comparison.
+
+Keep this candidate unadopted. No native evaluation eligibility plan/results,
+stock judge, held-out run or promotion was produced. A single timeout does not
+prove the added instructions caused it; this trial simply does not support
+adoption under the tested budget. Retain the exact candidate, protocol, runner,
+failed-arm forensic hashes and separate `review.md` before testing another
+version. A next candidate should be smaller rather than silently extending
+this attempt's deadline.
 
 Continue with the [guided evaluation workflow](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation) when ready
 to split tuning and held-out tasks and compare each model's baseline/candidate.

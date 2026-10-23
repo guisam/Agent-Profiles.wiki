@@ -28,8 +28,18 @@ Keep project configuration, pins and retained evidence. When using a packed sour
 
 For the Windows pilot, first confirm a working native sandbox in your normal Codex session. The launcher retains the existing `windows.sandbox` selection from the active user configuration while excluding unrelated settings. It refuses missing or unsupported selections before model calls. Keep old failed attempts and create a new run after updating the launcher; do not disable sandboxing or add blanket allow rules. Follow the pilot guide for its exact runtime pins and artifact checks.
 
+## Source patch: 0.2.1
+
+The working package version is now `0.2.1`, still unpublished. This patch records
+the Strata verification-skill experiment and its negative completion result; it
+does not install the candidate or change application behavior or configuration
+schemas. Existing project configuration, package pins and retained experiments
+remain valid. No migration or skill adoption is required. If rebuilding the
+unpublished package, deliberately select `agent-profiles-0.2.1.tgz` and run its
+package checks; the experiment is not a reason to replace a working installation.
+
 ## Beta releases
 
-The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.2.0`, unpublished; this policy documentation does not announce a release or a configuration migration.
+The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.2.1`, unpublished; this policy documentation does not announce a release or a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).

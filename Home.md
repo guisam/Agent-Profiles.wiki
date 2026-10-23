@@ -27,6 +27,8 @@ When you have a skill change to evaluate, use the [skill migration guide](https:
 
 Use the [assistant-assisted guided workflow](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation) for one copyable prompt covering evaluate → improve → compare → adopt, restoration, and a second model. The guide coordinates existing tools; two-model live qualification remains in progress under [issue #33](https://github.com/guisam/Agent-Profiles/issues/33). The [Windows JobBench pilot](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot) completed baseline task execution for Luna and Strata, with content problems identified in both. Formal judging and skill-improvement qualification remain pending. A completed baseline alone does not establish that a skill improves a model's performance.
 
+The first [Strata verification-skill trial](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot#strata-verification-step-experiment) did not qualify for adoption: the fresh control completed four documents, while the candidate timed out with two partial documents and retained unsupported examples. Keep that candidate unadopted.
+
 ## Use and share profiles
 
 - [Share a configuration with presets](https://github.com/guisam/Agent-Profiles/blob/main/docs/presets.md).
