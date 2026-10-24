@@ -63,3 +63,7 @@ measurement attachments. The user can reject it or explicitly review adoption.
 The installed skill, active project assignments and routing remain unchanged.
 
 Return to [Qualify an agent](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification).
+
+The subsequent [Luna/Sol comparison](https://github.com/guisam/Agent-Profiles/wiki/Luna-Sol-qualification) completed repeated
+task execution and retained native results. It did not establish candidate
+improvement and exposed rubric calibration and CSV-format problems.

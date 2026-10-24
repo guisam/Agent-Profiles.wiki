@@ -40,6 +40,11 @@ The first [Strata verification-skill trial](https://github.com/guisam/Agent-Prof
 
 A later [twenty-minute follow-up](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot#twenty-minute-follow-up) finished in about 11 minutes 31 seconds with all four documents. It still contained confirmed content defects, so completion alone did not qualify the skill for adoption.
 
+The [Luna/Sol comparison](https://github.com/guisam/Agent-Profiles/wiki/Luna-Sol-qualification)
+completed twelve repeated documentation trials and retained a native Luna report.
+The candidate did not demonstrate improvement. The report also explains rubric
+conflicts and CSV defects that prevent an adoption decision from raw scores.
+
 ## Use and share profiles
 
 - [Share a configuration with presets](https://github.com/guisam/Agent-Profiles/blob/main/docs/presets.md).

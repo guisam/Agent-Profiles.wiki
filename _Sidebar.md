@@ -6,6 +6,7 @@
 - [Qualify an agent](https://github.com/guisam/Agent-Profiles/wiki/Agent-qualification)
 - [Guided skill evaluation](https://github.com/guisam/Agent-Profiles/wiki/Guided-skill-evaluation)
 - [Windows JobBench pilot](https://github.com/guisam/Agent-Profiles/wiki/Windows-JobBench-pilot)
+- [Luna/Sol comparison](https://github.com/guisam/Agent-Profiles/wiki/Luna-Sol-qualification)
 - [Use and share profiles](https://github.com/guisam/Agent-Profiles/wiki#use-and-share-profiles)
 - [Troubleshoot](https://github.com/guisam/Agent-Profiles/wiki#troubleshoot)
 - [Technical reference](https://github.com/guisam/Agent-Profiles/wiki#technical-reference)

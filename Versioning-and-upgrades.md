@@ -67,8 +67,19 @@ pilot now meets a service tier. Basic/premium labels remain report/client labels
 not new YAML selectors. Live novice-path and full service qualification are still
 pending; published examples do not qualify either pilot model.
 
+## Source patch: 0.3.1
+
+The unpublished `0.3.1` documentation patch records the
+[Luna/Sol comparison](https://github.com/guisam/Agent-Profiles/wiki/Luna-Sol-qualification),
+including completed execution, retained native evidence, negative candidate
+findings and rubric calibration limits. It changes no application behavior,
+configuration schema, installed skill or profile assignment. No migration or
+adoption is required. Keep existing configuration, pins and experiment evidence.
+If deliberately rebuilding this source, select `agent-profiles-0.3.1.tgz` and
+verify its metadata; updating the checkout does not upgrade an installed copy.
+
 ## Beta releases
 
-The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.3.0`, unpublished; this policy documentation does not announce a release or a configuration migration.
+The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.3.1`, unpublished; this policy documentation does not announce a release or a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).
