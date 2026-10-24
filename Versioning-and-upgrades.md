@@ -78,8 +78,25 @@ adoption is required. Keep existing configuration, pins and experiment evidence.
 If deliberately rebuilding this source, select `agent-profiles-0.3.1.tgz` and
 verify its metadata; updating the checkout does not upgrade an installed copy.
 
+## Source feature: 0.4.0
+
+The unpublished `0.4.0` source adds
+[saved profile examples and offline run-evidence export](https://github.com/guisam/Agent-Profiles/wiki/Saved-profile-evidence).
+Luna and Sol examples have explicit roles with a shared API-documentation skill
+and different additional review skills. They were configuration-validated after
+model experiments stopped; no new quality claim is attached. Historical YAML,
+instruction and version evidence is retained separately from these new examples.
+
+No application configuration schema, live profile assignment or host setting is
+changed. No migration is required. Review preset imports and model-mapping
+conflicts explicitly; the preset sets no defaults. Restore historical snapshots
+into a new project first, compare their hashes, then review any merge into a live
+project. A portable YAML snapshot does not restore package-lock history or host
+runtime state. If rebuilding, deliberately choose `agent-profiles-0.4.0.tgz` and
+verify its metadata; the source-only archive helper requires this trusted checkout.
+
 ## Beta releases
 
-The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.3.1`, unpublished; this policy documentation does not announce a release or a configuration migration.
+The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The current working application manifest is `0.4.0`, unpublished; this policy documentation does not announce a release or a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).
