@@ -132,8 +132,29 @@ A newly created trusted-publisher configuration must complete its first successf
 
 npm publication and offline packaging tests do not establish live model/host qualification or close existing qualification gates. Git tags and GitHub releases were not created.
 
+## Source feature: 0.5.0 — MCP service
+
+The working package version is `0.5.0`, not yet published to npm. It adds
+`agent-profiles mcp`, an optional stdio [MCP service](https://github.com/guisam/Agent-Profiles/wiki/MCP-service)
+with five read-only tools (`resolve`, `explain`, `verify`, `diff`, `report`) that
+match their CLI equivalents. Started with `--model` or `--role`, the server's
+instructions carry that session's resolved profile. Tracking: #38 and #39.
+
+### Upgrade instructions
+
+No configuration YAML, managed-lock, stamp, evidence or package-format change is
+introduced; no migration is required. Existing bootstrap integrations keep working.
+To try the service, rebuild from source (`npm ci`, `npm pack`) and deliberately
+install `guisam-agent-profiles-0.5.0.tgz`, then add the server to your host's MCP
+configuration as shown in [docs/mcp.md](https://github.com/guisam/Agent-Profiles/blob/main/docs/mcp.md).
+The installer never writes host MCP configuration.
+
+New runtime dependencies, loaded only by the `mcp` command: `@modelcontextprotocol/server`
+2.4.0 and `zod` 4.6.7. Live behavior in Claude Code, Codex and OpenCode is not yet
+verified; automated protocol, parity and no-write tests pass.
+
 ## Beta releases
 
-The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The application manifest is `0.4.1`; package publication does not introduce a configuration migration.
+The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The application manifest is `0.5.0` (source; the latest npm release is `0.4.1`); package publication does not introduce a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).
