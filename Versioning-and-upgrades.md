@@ -1,5 +1,18 @@
 # Versioning and upgrades
 
+## 0.19.11 — compaction evaluation boundaries (unpublished working source)
+
+Preset 1.0.5 makes procedural-term substitution explicitly capability-dependent
+and warns against terms that add policy. Draft suite 0.2.1 records standalone
+available-skill exposure; it does not qualify the preset's always-required role.
+It defines grading when a single-turn attempt ends with a clarifying question,
+adds human audit of passes and states the limits of three-repetition screening.
+The suite remains unexecuted and its JSON is tool-neutral, not an evaluator API.
+
+No configuration migration is needed. After release, review before reimporting
+the preset; existing copies do not update automatically. Local source changes
+remain uncommitted and unpublished, with no changed live model selections.
+
 ## 0.19.10 — compaction editing heuristics (unpublished working source)
 
 Skill Compaction preset 1.0.4 prioritizes removing redundant instructional units
