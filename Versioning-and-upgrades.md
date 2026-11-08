@@ -1,5 +1,20 @@
 # Versioning and upgrades
 
+## 0.19.10 — compaction editing heuristics (unpublished working source)
+
+Skill Compaction preset 1.0.4 prioritizes removing redundant instructional units
+before trimming words. It permits familiar procedural terms with explicit
+capability assumptions, retains rationale that changes decisions, checks incoming
+references before deletion and preserves cited rule identifiers. Descriptions
+remain focused on selection, and final instructions use natural sentences.
+Experienced authors' rewrite examples inform these heuristics; they do not prove
+effectiveness for a target model. Existing development cases remain unexecuted.
+
+No runtime or configuration migration is needed. After release, inspect the new
+preset before reimporting; existing copied instructions do not update themselves.
+The source remains uncommitted and unpublished, with no automatic adoption or
+new model selection.
+
 ## 0.19.9 — stronger compaction development cases (unpublished working source)
 
 Skill Compaction preset 1.0.3 replaces the three introductory cases with six
