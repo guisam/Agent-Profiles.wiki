@@ -1,5 +1,31 @@
 # Versioning and upgrades
 
+## 0.19.6 — skill compaction preset (unpublished working source)
+
+The local Agent Profiles source now includes
+`examples/presets/skill-compaction/`: a `skill-compactor` role and a
+`skill-compaction` skill. This source change is not yet committed or released;
+do not assume it is available from npm or repository `main`.
+
+The skill prepares model-specific candidates by shortening familiar execution
+explanations while preserving triggers, decisions, local contracts, constraints
+and verification. It records capability assumptions and keeps candidates
+unvalidated until behavioral evaluation. It installs no model assignments and
+does not adopt variants automatically.
+
+From a checkout containing the new preset, inspect before importing:
+
+```sh
+node bin/agent-profiles.ts preset inspect examples/presets/skill-compaction --contents
+node bin/agent-profiles.ts preset import examples/presets/skill-compaction --root /path/to/project --role skill-compactor
+```
+
+No runtime or configuration migration is required. Existing projects are
+unchanged unless they explicitly import the preset. Once 0.19.6 is published,
+upgrade the package normally and inspect the preset under its installed
+`examples/presets/skill-compaction` directory before importing it. This is an
+instruction artifact, not a demonstrated compression result or a model rating.
+
 ## 0.19.4 — complete npm, MCP and security onboarding
 
 The README setup prompt and [setup guide](https://github.com/guisam/Agent-Profiles/blob/main/docs/setup.md)
