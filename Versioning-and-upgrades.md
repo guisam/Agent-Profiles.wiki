@@ -1,5 +1,24 @@
 # Versioning and upgrades
 
+## 0.19.9 — stronger compaction development cases (unpublished working source)
+
+Skill Compaction preset 1.0.3 replaces the three introductory cases with six
+development cases: unfamiliar export instructions, nearby summary and redesign
+requests, separate approval checks, an unspecified target and contradictory
+source instructions. The skill also adds an editorial example and explains how
+to save a separate candidate when no project convention exists.
+
+The preset's `evals/` directory now includes tool-neutral JSON case data, a
+result template and a protocol with per-condition grades, three repetitions and
+bounded retries. No evaluator compatibility or behavioral success is claimed;
+the cases have not run and are not held-out confirmation. An evaluator must
+receive the requests and fixtures separately from the private grading criteria.
+
+No configuration migration is required. After release, upgrade normally and
+inspect before reimporting the preset; copied instructions are not automatically
+updated. The source changes remain uncommitted and unpublished. Evaluation
+artifacts ship in the package source but are not copied by preset import.
+
 ## 0.19.8 — compaction review cases (unpublished working source)
 
 Skill Compaction preset 1.0.2 narrows discovery to compaction comparisons,
