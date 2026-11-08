@@ -1,5 +1,19 @@
 # Versioning and upgrades
 
+## Published and merged documentation — 2026-11-08
+
+The npm release is 0.19.4 as checked on this date. Merged repository additions
+include the 0.19.5 [Ponytail preset](Ponytail-role-preset) and the 0.19.6
+[Superpowers example](Superpowers-role-experiment). These version numbers do not
+imply npm publication. The separate unpublished compaction notes below are
+retained as historical working-source notes; their overlapping 0.19.6 label is
+not the merged Superpowers change.
+
+The [T3 guide](Using-Agent-Profiles-with-T3-Code) consolidates setup and observed
+validation. These documentation updates require no YAML, lock or store migration.
+Retain protocol 3; rerun init only when upgrading an older managed bootstrap.
+
+
 ## 0.19.11 — compaction evaluation boundaries (unpublished working source)
 
 Preset 1.0.5 makes procedural-term substitution explicitly capability-dependent

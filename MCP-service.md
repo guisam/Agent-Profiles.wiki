@@ -15,7 +15,7 @@ server or valid configuration alone does not establish complete instruction deli
   CLI equivalent and none writes files.
 - **No shell permission needed** for `resolve`, unlike the Bash bootstrap.
 - **Session instructions:** started with `--model` or `--role`, the server's MCP
-  instructions name the bound selection and stamp. Since 0.19.3 they never carry
+  instructions name the bound selectors. Since 0.19.3 they never carry
   the profile itself; the agent must call `resolve` (#80).
 - **Block handoff (0.6.0):** `init --mcp` makes the managed block call the
   server's `resolve` tool when it is connected, with the shell command as the
@@ -31,7 +31,7 @@ server or valid configuration alone does not establish complete instruction deli
   instructions, so they became a short bootstrap. Every `resolve` output ends
   with an `End of Agent Profiles context:` line that the agent checks; bound
   servers refuse conflicting selectors; the managed block is protocol 3, so run
-  `init` after upgrading. Subagent delivery is not validated and must not be
+  `init` after upgrading. General subagent delivery is not qualified and must not be
   assumed ([#82](https://github.com/guisam/Agent-Profiles/issues/82)).
 - **Librarian tools (0.13.0):** `library_list`, `library_search`, `library_info`,
   `library_evidence`, `outdated` and `update_preview` let an agent browse the
@@ -55,3 +55,7 @@ This is phase 1 of the [skill librarian](https://github.com/guisam/Agent-Profile
 see [#39](https://github.com/guisam/Agent-Profiles/issues/39).
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).
+
+For current T3 setup and the bounded live child-role observations, see
+[Using Agent Profiles with T3 Code](Using-Agent-Profiles-with-T3-Code). These
+observations do not establish support for every model or delegation path.
