@@ -1,5 +1,18 @@
 # Versioning and upgrades
 
+## 0.19.8 — compaction review cases (unpublished working source)
+
+Skill Compaction preset 1.0.2 narrows discovery to compaction comparisons,
+standardizes evidence labels and makes the trial section conditional on trial
+authorization. Trial guidance stays inline because preset schema 1 does not
+import supporting resources. Three draft cases in the preset's `evals/cases.md`
+cover discovery, non-activation and no permitted reduction; they ship with the
+source but are not imported into agent instructions or behaviorally validated.
+
+No configuration migration is needed. After release, upgrade normally and
+review the preset before reimporting; existing copies do not update themselves.
+These local source changes remain uncommitted and unpublished.
+
 ## 0.19.7 — compaction review refinements (unpublished working source)
 
 The local Skill Compaction preset is now 1.0.1. It distinguishes editorial
