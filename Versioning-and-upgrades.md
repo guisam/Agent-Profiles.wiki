@@ -1,5 +1,19 @@
 # Versioning and upgrades
 
+## 0.19.7 — compaction review refinements (unpublished working source)
+
+The local Skill Compaction preset is now 1.0.1. It distinguishes editorial
+shortening from capability-dependent cuts, permits unvalidated candidates with
+explicit assumptions, and includes a before/after example, change map and audit
+checklist. Agent Profiles supplies baseline/candidate instructions; a separately
+selected evaluation tool executes and grades A/B tasks. No evaluator is bundled
+or automatically run, and no effectiveness claim is made.
+
+No runtime or configuration migration is needed. Once this version is released,
+upgrade normally and inspect the preset before importing. Existing copied
+presets do not update automatically; review import conflicts before replacing
+local instructions. The source changes remain uncommitted and unpublished.
+
 ## 0.19.6 — skill compaction preset (unpublished working source)
 
 The local Agent Profiles source now includes
