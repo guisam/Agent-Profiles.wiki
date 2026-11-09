@@ -1,5 +1,14 @@
 # Versioning and upgrades
 
+## Model-and-role tuning guide — 2026-11-09
+
+The [tuning guide](Tuning-skills-by-model-and-role) is live, with preparation
+and post-build retro prompts, behavioral evaluation, scoped package selection
+and rollback. Repository source is proposed in [PR #93](https://github.com/guisam/Agent-Profiles/pull/93)
+as documentation patch 0.19.8; this is not an npm release announcement.
+No YAML, lock, store or bootstrap migration is needed, and no existing skill
+pin changes. Model runs and adoption remain separate, explicitly scoped actions.
+
 ## Published and merged documentation — 2026-11-08
 
 The npm release is 0.19.4 as checked on this date. Merged repository additions
