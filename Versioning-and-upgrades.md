@@ -17,7 +17,7 @@ Retain protocol 3; rerun init only when upgrading an older managed bootstrap.
 
 The [Skill Compaction preset](https://github.com/guisam/Agent-Profiles/tree/main/examples/presets/skill-compaction)
 (preset 1.0.5) is merged ([#92](https://github.com/guisam/Agent-Profiles/pull/92)).
-It consolidates the unpublished 0.19.7–0.19.11 compaction working-source notes
+It consolidates the unpublished 0.19.6–0.19.11 compaction working-source notes
 below; those labels are historical and are superseded by this merged 0.19.7.
 It adds a `skill-compactor` role that prepares model-specific skill candidates by
 removing familiar execution explanation while preserving the behavioral contract.
