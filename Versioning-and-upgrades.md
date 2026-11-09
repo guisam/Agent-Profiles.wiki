@@ -1,5 +1,13 @@
 # Versioning and upgrades
 
+## Vendor prompt-audit guidance — 2026-11-09
+
+The [tuning guide](Tuning-skills-by-model-and-role) now includes Anthropic and
+OpenAI model-specific guidance and a scoped audit prompt. Repository changes
+are proposed in [PR #94](https://github.com/guisam/Agent-Profiles/pull/94) as
+documentation patch 0.19.9; no npm publication is implied. No YAML, lock, store
+or bootstrap migration is needed, and no active skill pins or settings change.
+
 ## Model-and-role tuning guide — 2026-11-09
 
 The [tuning guide](Tuning-skills-by-model-and-role) is live, with preparation
