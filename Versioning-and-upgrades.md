@@ -13,6 +13,20 @@ The [T3 guide](Using-Agent-Profiles-with-T3-Code) consolidates setup and observe
 validation. These documentation updates require no YAML, lock or store migration.
 Retain protocol 3; rerun init only when upgrading an older managed bootstrap.
 
+## 0.19.7 — Skill Compaction preset (merged)
+
+The [Skill Compaction preset](https://github.com/guisam/Agent-Profiles/tree/main/examples/presets/skill-compaction)
+(preset 1.0.5) is merged ([#92](https://github.com/guisam/Agent-Profiles/pull/92)).
+It consolidates the unpublished 0.19.7–0.19.11 compaction working-source notes
+below; those labels are historical and are superseded by this merged 0.19.7.
+It adds a `skill-compactor` role that prepares model-specific skill candidates by
+removing familiar execution explanation while preserving the behavioral contract.
+Importing it selects or adopts nothing, and its draft development cases are
+unexecuted. A worked application, with findings and evaluation method, is the
+[agent-profiles-superpowers](https://github.com/guisam/agent-profiles-superpowers)
+companion. Documentation/example patch: no runtime, YAML schema, lock or
+bootstrap migration, and no npm release (npm remains 0.19.4).
+
 
 ## 0.19.11 — compaction evaluation boundaries (unpublished working source)
 
