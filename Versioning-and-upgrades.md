@@ -1,6 +1,38 @@
 # Versioning and upgrades
 
-Version **0.21.0** was published through the [OIDC release workflow](https://github.com/guisam/Agent-Profiles/actions/runs/42728903814) on 2026-11-10 UTC, from PR #100's merge commit `0137f14`. Registry metadata lists it as latest. The maintainer's first installation attempts encountered a tarball 404 while metadata was already available; live environment migration is not yet verified. Existing installations should remain unchanged until the published archive can be installed and checked.
+Current npm release: **0.22.0**, published through the [OIDC workflow](https://github.com/guisam/Agent-Profiles/actions/runs/42862895664).
+
+Under review: [PR #102](https://github.com/guisam/Agent-Profiles/pull/102) adds required-skill package identity in 0.22.1. It is not part of the published 0.22.0 release.
+
+## 0.22.0 — stamps, verify/diff, evidence and inspect with a project adapter (#98)
+
+Published to npm on 2026-11-10. The downloaded archive matches the CI and registry checksum.
+
+New feature: `stamp`, `inspect` and `sessions` now work while
+`.agent-profiles/agents.local.yaml` references an adapter. 0.21.0 refused them.
+
+- A composed stamp records the composed configuration digest, each contributing
+  input by layer, adapter approvals, and the entries the adapter added, in a new
+  `configurationSources` field. It names the adapter by an optional `label` and a
+  reference digest, never by machine path.
+- `verify` reports which configuration inputs reproduce and whether the adapter
+  lock covers the composed configuration. `diff` labels each change's layer and
+  flags a committed-only versus composed comparison (`sameMode: false`).
+- Session records and the MCP stamp line state the configuration mode and, for a
+  composed run, its digest and adapter.
+- `inspect` lists the adapter and its files, reading only inside the adapter root.
+- After an adapter-owned `update`, apply records a stamp. After a project-owned
+  update the adapter lock is stale: run `agent-profiles install`, then
+  `agent-profiles stamp`.
+
+Upgrade: no YAML, lock, store or bootstrap migration. Committed-only stamps keep
+the same bytes and digests. Optional: add `label: <name>` to
+`agents.local.yaml` to choose how stamps and evidence name the adapter. A label
+is 1–64 letters, digits, spaces, dots, hyphens or underscores. Earlier versions
+reject the `label` key, so add it only after every tool that reads this project
+runs 0.22.0. Earlier versions cannot read composed stamps. Session records
+written before 0.22.0 have no `configuration` field. See
+[project adapter](https://github.com/guisam/Agent-Profiles/blob/main/docs/project-adapter.md#stamps-verify-diff-and-evidence).
 
 ## 0.21.0 — guarded updates with a project adapter (#97)
 
