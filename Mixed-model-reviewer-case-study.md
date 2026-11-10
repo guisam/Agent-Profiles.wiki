@@ -20,3 +20,6 @@ No live skill pins change. Remaining coverage is in
 [#105](https://github.com/guisam/Agent-Profiles/issues/105); reported PowerShell
 argument loss is investigated separately in
 [#106](https://github.com/guisam/Agent-Profiles/issues/106).
+
+Follow-up: [PowerShell selector forwarding](PowerShell-selector-forwarding)
+reproduces the wrapper argument loss before AP on the tested npm shim.

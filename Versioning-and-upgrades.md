@@ -1,5 +1,12 @@
 # Versioning and upgrades
 
+## Proposed 0.23.3 — PowerShell selector forwarding
+
+[PR #108](https://github.com/guisam/Agent-Profiles/pull/108) documents the
+[reproduced wrapper issue](PowerShell-selector-forwarding). Documentation only:
+no runtime, YAML, lock, store or bootstrap migration, no global policy changes.
+This does not publish npm.
+
 ## Proposed 0.23.2 — mixed-model reviewer case study
 
 [PR #107](https://github.com/guisam/Agent-Profiles/pull/107) documents the
