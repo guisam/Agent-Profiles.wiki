@@ -1,6 +1,6 @@
 # Versioning and upgrades
 
-These changes are merged through PR #100 (commit 0137f14). This wiki update does not announce an npm release or confirm a live environment migration.
+Version **0.21.0** was published through the [OIDC release workflow](https://github.com/guisam/Agent-Profiles/actions/runs/42728903814) on 2026-11-10 UTC, from PR #100's merge commit `0137f14`. Registry metadata lists it as latest. The maintainer's first installation attempts encountered a tarball 404 while metadata was already available; live environment migration is not yet verified. Existing installations should remain unchanged until the published archive can be installed and checked.
 
 ## 0.21.0 — guarded updates with a project adapter (#97)
 
