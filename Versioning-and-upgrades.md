@@ -1,5 +1,52 @@
 # Versioning and upgrades
 
+These changes are merged through PR #100 (commit 0137f14). This wiki update does not announce an npm release or confirm a live environment migration.
+
+## 0.21.0 — guarded updates with a project adapter (#97)
+
+New feature: `update` and MCP `update_preview` now work while
+`.agent-profiles/agents.local.yaml` references an adapter. 0.20.0 refused them.
+
+- An update of a binding the adapter declares edits only the adapter's
+  `agents.yaml` and lock. An update of a project binding edits only the project's
+  `agents.yaml` and lock. The adapter's lock then becomes stale. `update` never
+  writes another layer's lock; run `agent-profiles install` as a separate step.
+- An adapter rule can pin an exact model ID that the project does not declare. No
+  project `models` entry is added, and routing stays the project's.
+- Previews name each edit's layer and file. `previewDigest` also covers the local
+  reference, the adapter's configuration and lock, and the selected store
+  versions, so `--apply --expect` refuses if any of them changed.
+- Apply never signs. Unapproved targets are refused under `require_approval`.
+  Approve with `agent-profiles library approve` first.
+- In adapter mode, apply records no stamp; stamps are #98.
+
+Upgrade: no YAML, lock, store or bootstrap migration. Projects without an adapter
+behave as before. Their `update` JSON gains `layer`, `adapter: null` and `locks`, and
+each edit gains `layer` and `file`. `outdated` pins gain `layer`. Text output is
+unchanged. A preview made with an older version does not apply with 0.21.0: preview
+again. See [project adapter](https://github.com/guisam/Agent-Profiles/blob/main/docs/project-adapter.md#updates).
+
+## 0.20.0 — project adapter (#85)
+
+New feature: an ignored `.agent-profiles/agents.local.yaml` can name one external
+adapter whose additions compose over the committed configuration. The additions
+are package skills, roles, extra role skills, and assignments over the adapter's
+own bindings, including exact-model selection. The adapter keeps its own lock and
+approvals. Projects without the local file are unaffected: there is no YAML, lock,
+store or bootstrap migration. Commands that do not compose an adapter yet (`update`,
+`configure`, `preset`, `migrate`, `stamp`, `inspect` and others) refuse while one
+is configured. See [project adapter](https://github.com/guisam/Agent-Profiles/blob/main/docs/project-adapter.md).
+
+## 0.19.10 — npm package ships only named templates
+
+The package now lists each shipped `.agent-profiles/` template by name instead
+of the whole folder (#85). If you build packages from a checkout that holds
+local locks, approvals or extra roles, they no longer enter the tarball, or
+new projects through `init`. Edits to the shipped templates themselves still
+ship, so publish from CI or a clean checkout. No YAML, lock, store or bootstrap
+migration; existing projects are unaffected. New guide:
+[separate your skill workshop](Separate-your-skill-workshop).
+
 ## Vendor prompt-audit guidance — 2026-11-09
 
 The [tuning guide](Tuning-skills-by-model-and-role) now includes Anthropic and
