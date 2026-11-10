@@ -66,3 +66,6 @@ see [#39](https://github.com/guisam/Agent-Profiles/issues/39).
 For current T3 setup and the bounded live child-role observations, see
 [Using Agent Profiles with T3 Code](Using-Agent-Profiles-with-T3-Code). These
 observations do not establish support for every model or delegation path.
+
+See the [mixed-model reviewer case study](Mixed-model-reviewer-case-study) for
+the later bounded Sonnet/Opus observations, with fixture and contamination limits.

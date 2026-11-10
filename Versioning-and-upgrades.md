@@ -1,5 +1,12 @@
 # Versioning and upgrades
 
+## Proposed 0.23.2 — mixed-model reviewer case study
+
+[PR #107](https://github.com/guisam/Agent-Profiles/pull/107) documents the
+[Sonnet/Opus case study](Mixed-model-reviewer-case-study). Documentation only:
+no configuration, lock, store or bootstrap migration; no live pins change.
+The trial ran source 0.23.1. This wiki update does not publish npm.
+
 Current npm release: **0.22.0**, published through the [OIDC workflow](https://github.com/guisam/Agent-Profiles/actions/runs/42862895664).
 
 PRs #102 (0.22.1), #103 (0.23.0) and #104 (0.23.1) are merged. Source versions do not establish npm publication.
