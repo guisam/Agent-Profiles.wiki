@@ -2,7 +2,35 @@
 
 Current npm release: **0.22.0**, published through the [OIDC workflow](https://github.com/guisam/Agent-Profiles/actions/runs/42862895664).
 
-Under review: [PR #102](https://github.com/guisam/Agent-Profiles/pull/102) adds required-skill package identity in 0.22.1. It is not part of the published 0.22.0 release.
+PRs #102 (0.22.1), #103 (0.23.0) and #104 (0.23.1) are merged. Source versions do not establish npm publication.
+
+## 0.23.1 — subagent delivery observations (#82)
+
+Merged in [PR #104](https://github.com/guisam/Agent-Profiles/pull/104) at `5d83a2a`; npm publication is separate. Documentation, fixture and test changes only; the resolver, MCP
+server and configuration format are unchanged. No configuration, lock or store
+migration is needed and `init` does not need to be re-run.
+
+What changed for users:
+
+- **Subagents have been observed** in headless Claude Code CLI and in T3 Code, with
+  Opus 5.5 and one trial each. Custom agents, the built-in `general-purpose`
+  agent and T3 `delegate_task` children received the `CLAUDE.md` bootstrap and
+  resolved before role work (ToolSearch may precede resolution). They got their own role: the role their
+  definition or brief assigns, or `default_role` when none is assigned.
+- **No child took the parent's role.** A child whose `resolve` failed reported
+  incomplete setup and did no role work.
+- **The built-in `Explore` agent gets no bootstrap**, and it worked before it
+  resolved. Use a custom agent (`.claude/agents/*.md`) that states its role for
+  role work.
+
+Action, if you share one Agent Profiles MCP server between a parent and its
+subagents: bind it to the host only (`agent-profiles mcp --host claude`). A server
+bound with `--role` imposes that role on every caller and refuses a child's own
+assignment. Interactive CLI matched for the custom agent with an assigned role; its other
+rows, other models and repeated trials are tracked in
+[#105](https://github.com/guisam/Agent-Profiles/issues/105).
+
+To repeat the observation, see `test/fixtures/issue-82/README.md`.
 
 ## 0.22.0 — stamps, verify/diff, evidence and inspect with a project adapter (#98)
 
@@ -301,8 +329,8 @@ From 0.19.3:
 
 No YAML, lock or store migration is needed. Lifecycle hooks for `/clear` and
 compaction are not installed; delivery after those events still depends on the
-agent following the bootstrap. Subagent delivery is not validated: a subagent
-must call `resolve` itself with an explicitly assigned role
+agent following the bootstrap. Subagent delivery has bounded observations in 0.23.1: a subagent
+must call `resolve` itself, passing a role only when assigned
 ([#82](https://github.com/guisam/Agent-Profiles/issues/82)).
 
 ## Source patch: 0.19.2 — published-package and MCP onboarding
