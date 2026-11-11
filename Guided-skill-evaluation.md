@@ -169,6 +169,10 @@ the intervening edits. Restore only the affected files from the saved before
 copies, then run `doctor`, resolve the original tuple, and compare its pins and
 managed context with the recorded baseline. Keep published packages and evidence.
 Demonstrate restoration in the isolated example before relying on it in real work.
+`test/guided-replay.test.js` replays this sequence with fixture evidence:
+selection, a compatibility refusal, a refused untested tuple, report, preview,
+adoption, the other models' unchanged pins, a refused stale restore, and a
+restore to the baseline stamp. It checks mechanics only, not model quality.
 
 ## 6. Repeat for the second model
 
@@ -261,3 +265,10 @@ Track this workflow in [issue #33](https://github.com/guisam/Agent-Profiles/issu
 The guide provides the operator instructions; fixture checks and an integration
 smoke do not establish that two real models improve at the selected role. Retain that
 live qualification separately, with explicit models, tasks, settings and outcomes.
+
+The [proposed TDD completion protocol](https://github.com/guisam/Agent-Profiles/blob/docs/33-tdd-completion-protocol/docs/examples/tdd-completion-protocol.md)
+prepares the remaining live demonstration: Opus 5.5 and Sonnet 5.5 as
+implementers on Claude Code, frozen identities, held-out cases, how companion
+evidence maps to the native plan/results/promotion contracts, stop conditions,
+a novice demonstration and an approval-ready budget. It is a proposed revision
+of the planned Luna/Sol example, not an accepted or executed experiment.

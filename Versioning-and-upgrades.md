@@ -1,5 +1,26 @@
 # Versioning and upgrades
 
+## Proposed 0.23.5 — TDD completion protocol (#33)
+
+[PR #110](https://github.com/guisam/Agent-Profiles/pull/110) adds a
+[proposed completion protocol](https://github.com/guisam/Agent-Profiles/blob/docs/33-tdd-completion-protocol/docs/examples/tdd-completion-protocol.md) for the remaining #33 criteria. It uses
+Opus 5.5 and Sonnet 5.5 as implementers on Claude Code, as a proposed
+revision of the planned Luna/Sol example. It is not accepted or run, and it
+authorizes no model runs, spending or adoption. Documentation only: no
+runtime, YAML, lock, store or bootstrap migration; no pins change. This does
+not publish npm.
+
+## 0.23.4 — guided journey replay test (#33)
+
+[PR #109](https://github.com/guisam/Agent-Profiles/pull/109) (merged) adds
+`test/guided-replay.test.js`. It replays the [guided workflow](Guided-skill-evaluation)
+with fixture evidence: selection, a compatibility refusal, a refused untested
+model, report, preview, explicit adoption, unchanged pins for other models, a
+refused stale restore and a guarded restore to the baseline. It checks
+mechanics, not model quality. Restoration remains the guide's manual
+procedure; there is no restore command. No upgrade action is needed: no
+configuration, lock, store or bootstrap migration.
+
 ## Proposed 0.23.3 — PowerShell selector forwarding
 
 [PR #108](https://github.com/guisam/Agent-Profiles/pull/108) documents the
