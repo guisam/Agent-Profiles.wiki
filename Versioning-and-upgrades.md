@@ -1,5 +1,30 @@
 # Versioning and upgrades
 
+## 0.23.9 — npm release of 0.22.1–0.23.8
+
+0.23.9 publishes the changes from 0.22.1 to 0.23.8 to npm; the previous
+published version was 0.22.0. Two of them change what users of the package see:
+`resolve` text names the package identity of each packaged skill (0.22.1), and
+`update` can move a tuple to a variant package (0.23.0). The rest add
+documentation and tests. Upgrading from 0.19.4 or later needs no YAML, lock,
+store or bootstrap migration; the bootstrap stays at protocol 3. In
+PowerShell, run `npx.cmd` instead of `npx` (#106).
+
+## 0.23.6–0.23.8 — failure-case fixtures and live results (#83)
+
+Test fixtures and documentation only; no npm publication implied, and no
+runtime, YAML, lock, store or bootstrap migration. `test/fixtures/issue-83/`
+prepares disposable projects that force each #80 failure path: an MCP tool error,
+cut MCP or shell output, a slow MCP server, and a failing shell command. In 0.23.7,
+`prepare.mjs` stopped running `init` and gained `--finish`, which applies the
+fault after `init`. Live results on Claude Code 2.1.322 (headless) and T3 Code
+with Opus 5.5: a one-run pilot, then five runs per cell, 40 of 40 passing. Two
+cells are deferred for host reasons: headless Claude Code waits for MCP servers
+before the first turn, and T3 starts it before a slow project server connects.
+See [host observations](https://github.com/guisam/Agent-Profiles/blob/main/docs/host-observations.md).
+In a new folder, headless Claude Code ignores project allow rules until the
+folder is trusted.
+
 ## 0.23.5 — TDD completion protocol (#33)
 
 [PR #110](https://github.com/guisam/Agent-Profiles/pull/110) (merged) adds a
