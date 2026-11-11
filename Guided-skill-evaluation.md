@@ -266,7 +266,7 @@ The guide provides the operator instructions; fixture checks and an integration
 smoke do not establish that two real models improve at the selected role. Retain that
 live qualification separately, with explicit models, tasks, settings and outcomes.
 
-The [proposed TDD completion protocol](https://github.com/guisam/Agent-Profiles/blob/docs/33-tdd-completion-protocol/docs/examples/tdd-completion-protocol.md)
+The [proposed TDD completion protocol](https://github.com/guisam/Agent-Profiles/blob/main/docs/examples/tdd-completion-protocol.md)
 prepares the remaining live demonstration: Opus 5.5 and Sonnet 5.5 as
 implementers on Claude Code, frozen identities, held-out cases, how companion
 evidence maps to the native plan/results/promotion contracts, stop conditions,

@@ -1,9 +1,9 @@
 # Versioning and upgrades
 
-## Proposed 0.23.5 — TDD completion protocol (#33)
+## 0.23.5 — TDD completion protocol (#33)
 
-[PR #110](https://github.com/guisam/Agent-Profiles/pull/110) adds a
-[proposed completion protocol](https://github.com/guisam/Agent-Profiles/blob/docs/33-tdd-completion-protocol/docs/examples/tdd-completion-protocol.md) for the remaining #33 criteria. It uses
+[PR #110](https://github.com/guisam/Agent-Profiles/pull/110) (merged) adds a
+[proposed completion protocol](https://github.com/guisam/Agent-Profiles/blob/main/docs/examples/tdd-completion-protocol.md) for the remaining #33 criteria. It uses
 Opus 5.5 and Sonnet 5.5 as implementers on Claude Code, as a proposed
 revision of the planned Luna/Sol example. It is not accepted or run, and it
 authorizes no model runs, spending or adoption. Documentation only: no
