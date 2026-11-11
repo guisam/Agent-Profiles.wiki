@@ -5,7 +5,7 @@ on PowerShell Core 7.6.9 / npm 11.19.0 / Node 24.20.0. A wrapper invoking
 `npx ... @args` through npx.ps1 lost forwarded arguments; `npx.cmd ... @args`
 and named-array splatting preserved them. Direct literal invocation also worked.
 
-See the [minimal reproduction and tested wrapper](https://github.com/guisam/Agent-Profiles/blob/docs/106-powershell-forwarding/docs/powershell-selector-forwarding.md)
+See the [minimal reproduction and tested wrapper](https://github.com/guisam/Agent-Profiles/blob/main/docs/powershell-selector-forwarding.md)
 in [PR #108](https://github.com/guisam/Agent-Profiles/pull/108), proposed documentation
 patch 0.23.3. Other shim versions are unverified. Windows PowerShell 5.1 was
 blocked by execution policy, which was not bypassed.

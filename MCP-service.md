@@ -15,7 +15,7 @@ server or valid configuration alone does not establish complete instruction deli
   CLI equivalent and none writes files.
 - **No shell permission needed** for `resolve`, unlike the Bash bootstrap.
 - **Session instructions:** started with `--model` or `--role`, the server's MCP
-  instructions name the bound selectors. Since 0.19.3 they never carry
+  instructions name the bound selection and stamp. Since 0.19.3 they never carry
   the profile itself; the agent must call `resolve` (#80).
 - **Block handoff (0.6.0):** `init --mcp` makes the managed block call the
   server's `resolve` tool when it is connected, with the shell command as the

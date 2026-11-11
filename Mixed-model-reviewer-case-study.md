@@ -5,7 +5,7 @@ Agent Profiles delivered different pinned versions of the same skill to Sonnet
 model and assigned reviewer role before work. Sonnet received 2.0.0; Opus received
 3.0.0. The parent was explicitly assigned coordinator.
 
-Read the [case study](https://github.com/guisam/Agent-Profiles/blob/docs/105-mixed-model-case-study/docs/case-studies/mixed-model-reviewers.md)
+Read the [case study](https://github.com/guisam/Agent-Profiles/blob/main/docs/case-studies/mixed-model-reviewers.md)
 for the setup, evidence and limits. Repository documentation is proposed as
 0.23.2; the experiment ran source 0.23.1. No npm publication is implied.
 

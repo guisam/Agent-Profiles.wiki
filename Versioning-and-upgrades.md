@@ -1,5 +1,12 @@
 # Versioning and upgrades
 
+## 0.23.10 — wiki source reconciled
+
+The repository copy under `docs/wiki/` and this wiki now match. Documentation
+only: no runtime, YAML, lock, store or bootstrap migration, and no npm release.
+Older "unpublished working source" compaction notes were removed; the 0.19.7
+entry below covers the merged Skill Compaction preset.
+
 ## 0.23.9 — npm release of 0.22.1–0.23.8
 
 0.23.9 publishes the changes from 0.22.1 to 0.23.8 to npm; the previous
@@ -25,48 +32,44 @@ See [host observations](https://github.com/guisam/Agent-Profiles/blob/main/docs/
 In a new folder, headless Claude Code ignores project allow rules until the
 folder is trusted.
 
-## 0.23.5 — TDD completion protocol (#33)
+## 0.23.5 — proposed TDD completion protocol (#33)
 
-[PR #110](https://github.com/guisam/Agent-Profiles/pull/110) (merged) adds a
-[proposed completion protocol](https://github.com/guisam/Agent-Profiles/blob/main/docs/examples/tdd-completion-protocol.md) for the remaining #33 criteria. It uses
-Opus 5.5 and Sonnet 5.5 as implementers on Claude Code, as a proposed
-revision of the planned Luna/Sol example. It is not accepted or run, and it
-authorizes no model runs, spending or adoption. Documentation only: no
-runtime, YAML, lock, store or bootstrap migration; no pins change. This does
-not publish npm.
+Documentation only; no npm publication implied. The
+[proposed completion protocol](https://github.com/guisam/Agent-Profiles/blob/main/docs/examples/tdd-completion-protocol.md)
+prepares the remaining live #33 demonstration with Opus 5.5 and Sonnet 5.5 as
+implementers on Claude Code. It is a proposed revision of the planned Luna/Sol
+example, not an accepted or executed experiment, and it authorizes no model
+runs, spending or adoption. No runtime, YAML, lock, store or bootstrap
+migration is needed; no pins change.
 
 ## 0.23.4 — guided journey replay test (#33)
 
-[PR #109](https://github.com/guisam/Agent-Profiles/pull/109) (merged) adds
-`test/guided-replay.test.js`. It replays the [guided workflow](Guided-skill-evaluation)
-with fixture evidence: selection, a compatibility refusal, a refused untested
-model, report, preview, explicit adoption, unchanged pins for other models, a
-refused stale restore and a guarded restore to the baseline. It checks
-mechanics, not model quality. Restoration remains the guide's manual
-procedure; there is no restore command. No upgrade action is needed: no
-configuration, lock, store or bootstrap migration.
+Test and documentation only. `test/guided-replay.test.js` replays the
+[guided workflow](Guided-skill-evaluation) with fixture evidence: selection, a
+compatibility refusal, a refused untested model, report, preview, explicit
+adoption, unchanged pins for other models, a refused stale restore and a
+guarded restore to the baseline. It checks mechanics, not model quality.
+Restoration remains the guide's manual procedure; there is no restore command.
+No configuration, lock, store or bootstrap migration is needed.
 
-## Proposed 0.23.3 — PowerShell selector forwarding
+## 0.23.3 — PowerShell wrapper investigation (#106)
 
-[PR #108](https://github.com/guisam/Agent-Profiles/pull/108) documents the
-[reproduced wrapper issue](PowerShell-selector-forwarding). Documentation only:
-no runtime, YAML, lock, store or bootstrap migration, no global policy changes.
-This does not publish npm.
+Documentation only; no npm publication implied. The
+[selector-forwarding investigation](https://github.com/guisam/Agent-Profiles/blob/main/docs/powershell-selector-forwarding.md)
+reproduces selector loss before AP on the tested npm PowerShell shim.
+`npx.cmd` preserved forwarding. No runtime, YAML, lock, store or bootstrap
+migration is needed; no global shim, execution policy or live pins change.
 
-## Proposed 0.23.2 — mixed-model reviewer case study
+## 0.23.2 — mixed-model reviewer case study (#105)
 
-[PR #107](https://github.com/guisam/Agent-Profiles/pull/107) documents the
-[Sonnet/Opus case study](Mixed-model-reviewer-case-study). Documentation only:
-no configuration, lock, store or bootstrap migration; no live pins change.
-The trial ran source 0.23.1. This wiki update does not publish npm.
-
-Current npm release: **0.22.0**, published through the [OIDC workflow](https://github.com/guisam/Agent-Profiles/actions/runs/42862895664).
-
-PRs #102 (0.22.1), #103 (0.23.0) and #104 (0.23.1) are merged. Source versions do not establish npm publication.
+Documentation only, not an npm release announcement. The
+[mixed-model case study](Mixed-model-reviewer-case-study) records source 0.23.1
+trials. No configuration, lock, store or bootstrap migration is needed; no pins
+change. Selection and delivery were observed, not quality or token savings.
 
 ## 0.23.1 — subagent delivery observations (#82)
 
-Merged in [PR #104](https://github.com/guisam/Agent-Profiles/pull/104) at `5d83a2a`; npm publication is separate. Documentation, fixture and test changes only; the resolver, MCP
+Unreleased. Documentation, fixture and test changes only; the resolver, MCP
 server and configuration format are unchanged. No configuration, lock or store
 migration is needed and `init` does not need to be re-run.
 
@@ -75,8 +78,9 @@ What changed for users:
 - **Subagents have been observed** in headless Claude Code CLI and in T3 Code, with
   Opus 5.5 and one trial each. Custom agents, the built-in `general-purpose`
   agent and T3 `delegate_task` children received the `CLAUDE.md` bootstrap and
-  resolved before role work (ToolSearch may precede resolution). They got their own role: the role their
-  definition or brief assigns, or `default_role` when none is assigned.
+  resolved before role work (ToolSearch may precede resolution). They got their
+  own role: the role their definition or brief assigns, or `default_role` when
+  none is assigned.
 - **No child took the parent's role.** A child whose `resolve` failed reported
   incomplete setup and did no role work.
 - **The built-in `Explore` agent gets no bootstrap**, and it worked before it
@@ -92,9 +96,65 @@ rows, other models and repeated trials are tracked in
 
 To repeat the observation, see `test/fixtures/issue-82/README.md`.
 
+## 0.23.0 — update to a variant package (#89, #91)
+
+Unreleased. These notes describe the source on the feature branch. Use them once
+0.23.0 is merged; it was first published to npm in 0.23.9.
+
+New feature: in configuration v3, `update` and MCP `update_preview` can move one
+exact role × model × host tuple to a differently named package, such as a
+model-specific variant:
+
+```sh
+agent-profiles update skills.brainstorming @apsp/brainstorming-sonnet-5-5@0.1.0 --model claude-sonnet-5-5 --role brainstormer --host claude
+```
+
+The move uses the same guards as a version move:
+
+- a preview with a content diff and evidence;
+- a check that no other tuple's selection changes;
+- `previewDigest` and `--expect`;
+- a release label on the target;
+- trust checks and layer ownership with a project adapter.
+
+The preview names both package identities. `--json` adds `before.package` and
+`after.package`. Nothing is promoted or selected automatically.
+
+Fix (#91): the target is checked before lookup. A malformed or unsupported target
+is reported as written. Before, `@demo/tool@@demo/variant@1.0.0` was reported as
+"not in the library". Now the error says that `@demo/variant@1.0.0` is not an
+exact version.
+
+Fix: an edit that would stop any tuple from resolving is refused with the
+resolver's error. One case is a target whose package type doesn't match the
+binding. Before, such an edit was reported as "does not change the target
+selection".
+
+Meaning of a bare version: `update <binding> 0.2.0` targets a version of the
+package that the tuple selects now. If the tuple already selects a variant, that
+is the variant's package, not the binding's default. To return a tuple to the
+default package, use the package-qualified form.
+
+Upgrade: no YAML, lock, store or stamp migration. Existing commands and
+same-package previews keep their digests and text. Configuration v2 projects
+can't move to another package. `update` refuses with a pointer to the
+[v2 → v3 conversion guide](https://github.com/guisam/Agent-Profiles/blob/main/docs/migrations/config-v2-to-v3.md)
+and never converts the schema. See
+[variant packages](https://github.com/guisam/Agent-Profiles/blob/main/docs/versioned-packages.md#move-one-tuple-to-a-variant-package).
+
+## 0.22.1 — required skill package identity (#90)
+
+CLI and MCP text resolution now shows `Package <name>@<version> (sha256 <digest>)`
+above required and explicitly requested packaged skill bodies. This identifies
+the package whose supporting files can be read through the library. No store
+path is exposed. Local skills, JSON output and selection rules are unchanged.
+No YAML, lock, store or bootstrap migration is needed. Blinded evaluations must
+account for the newly visible identity; no identity-hiding option is added.
+
 ## 0.22.0 — stamps, verify/diff, evidence and inspect with a project adapter (#98)
 
-Published to npm on 2026-11-10. The downloaded archive matches the CI and registry checksum.
+Published to npm on 2026-11-10. The downloaded archive matches the CI and
+registry checksum.
 
 New feature: `stamp`, `inspect` and `sessions` now work while
 `.agent-profiles/agents.local.yaml` references an adapter. 0.21.0 refused them.
@@ -167,150 +227,39 @@ ship, so publish from CI or a clean checkout. No YAML, lock, store or bootstrap
 migration; existing projects are unaffected. New guide:
 [separate your skill workshop](Separate-your-skill-workshop).
 
-## Vendor prompt-audit guidance — 2026-11-09
+## 0.19.9 — model-specific prompt audits
 
-The [tuning guide](Tuning-skills-by-model-and-role) now includes Anthropic and
-OpenAI model-specific guidance and a scoped audit prompt. Repository changes
-are proposed in [PR #94](https://github.com/guisam/Agent-Profiles/pull/94) as
-documentation patch 0.19.9; no npm publication is implied. No YAML, lock, store
-or bootstrap migration is needed, and no active skill pins or settings change.
+The [skill-tuning guide](Tuning-skills-by-model-and-role) now includes Anthropic
+and OpenAI guidance, a scoped audit prompt and model-specific evidence limits.
+No runtime, YAML, lock, store or bootstrap migration is required. No active
+skill selections change, and this source version does not imply npm publication.
 
-## Model-and-role tuning guide — 2026-11-09
+## 0.19.8 — model-and-role skill tuning guide
 
-The [tuning guide](Tuning-skills-by-model-and-role) is live, with preparation
-and post-build retro prompts, behavioral evaluation, scoped package selection
-and rollback. Repository source is proposed in [PR #93](https://github.com/guisam/Agent-Profiles/pull/93)
-as documentation patch 0.19.8; this is not an npm release announcement.
-No YAML, lock, store or bootstrap migration is needed, and no existing skill
-pin changes. Model runs and adoption remain separate, explicitly scoped actions.
+Adds [tuning guidance and copyable prompts](Tuning-skills-by-model-and-role),
+including retrospective evidence, evaluation, scoped adoption and rollback.
+Documentation only: no YAML, lock, store or bootstrap migration is needed.
+No existing pins change. The guide does not authorize model runs or adopt a
+candidate. This source version does not imply npm publication.
 
-## Published and merged documentation — 2026-11-08
+## 0.19.7 — Skill Compaction preset
 
-The npm release is 0.19.4 as checked on this date. Merged repository additions
-include the 0.19.5 [Ponytail preset](Ponytail-role-preset) and the 0.19.6
-[Superpowers example](Superpowers-role-experiment). These version numbers do not
-imply npm publication. The separate unpublished compaction notes below are
-retained as historical working-source notes; their overlapping 0.19.6 label is
-not the merged Superpowers change.
-
-The [T3 guide](Using-Agent-Profiles-with-T3-Code) consolidates setup and observed
-validation. These documentation updates require no YAML, lock or store migration.
-Retain protocol 3; rerun init only when upgrading an older managed bootstrap.
-
-## 0.19.7 — Skill Compaction preset (merged)
-
-The [Skill Compaction preset](https://github.com/guisam/Agent-Profiles/tree/main/examples/presets/skill-compaction)
-(preset 1.0.5) is merged ([#92](https://github.com/guisam/Agent-Profiles/pull/92)).
-It consolidates the unpublished 0.19.6–0.19.11 compaction working-source notes
-below; those labels are historical and are superseded by this merged 0.19.7.
-It adds a `skill-compactor` role that prepares model-specific skill candidates by
-removing familiar execution explanation while preserving the behavioral contract.
-Importing it selects or adopts nothing, and its draft development cases are
-unexecuted. A worked application, with findings and evaluation method, is the
+Adds the [Skill Compaction preset](https://github.com/guisam/Agent-Profiles/tree/main/examples/presets/skill-compaction)
+(preset 1.0.5): a `skill-compactor` role that prepares model-specific skill
+candidates by removing familiar execution explanation while preserving the
+behavioral contract. Importing it selects or adopts nothing; candidates need
+behavioral evaluation. Its draft development cases are unexecuted. A worked
+application, with findings and evaluation method, is the
 [agent-profiles-superpowers](https://github.com/guisam/agent-profiles-superpowers)
-companion. Documentation/example patch: no runtime, YAML schema, lock or
-bootstrap migration, and no npm release (npm remains 0.19.4).
+companion. No runtime, YAML schema, lock or bootstrap migration is required.
 
+## 0.19.5 — portable Ponytail role preset
 
-## 0.19.11 — compaction evaluation boundaries (unpublished working source)
-
-Preset 1.0.5 makes procedural-term substitution explicitly capability-dependent
-and warns against terms that add policy. Draft suite 0.2.1 records standalone
-available-skill exposure; it does not qualify the preset's always-required role.
-It defines grading when a single-turn attempt ends with a clarifying question,
-adds human audit of passes and states the limits of three-repetition screening.
-The suite remains unexecuted and its JSON is tool-neutral, not an evaluator API.
-
-No configuration migration is needed. After release, review before reimporting
-the preset; existing copies do not update automatically. Local source changes
-remain uncommitted and unpublished, with no changed live model selections.
-
-## 0.19.10 — compaction editing heuristics (unpublished working source)
-
-Skill Compaction preset 1.0.4 prioritizes removing redundant instructional units
-before trimming words. It permits familiar procedural terms with explicit
-capability assumptions, retains rationale that changes decisions, checks incoming
-references before deletion and preserves cited rule identifiers. Descriptions
-remain focused on selection, and final instructions use natural sentences.
-Experienced authors' rewrite examples inform these heuristics; they do not prove
-effectiveness for a target model. Existing development cases remain unexecuted.
-
-No runtime or configuration migration is needed. After release, inspect the new
-preset before reimporting; existing copied instructions do not update themselves.
-The source remains uncommitted and unpublished, with no automatic adoption or
-new model selection.
-
-## 0.19.9 — stronger compaction development cases (unpublished working source)
-
-Skill Compaction preset 1.0.3 replaces the three introductory cases with six
-development cases: unfamiliar export instructions, nearby summary and redesign
-requests, separate approval checks, an unspecified target and contradictory
-source instructions. The skill also adds an editorial example and explains how
-to save a separate candidate when no project convention exists.
-
-The preset's `evals/` directory now includes tool-neutral JSON case data, a
-result template and a protocol with per-condition grades, three repetitions and
-bounded retries. No evaluator compatibility or behavioral success is claimed;
-the cases have not run and are not held-out confirmation. An evaluator must
-receive the requests and fixtures separately from the private grading criteria.
-
-No configuration migration is required. After release, upgrade normally and
-inspect before reimporting the preset; copied instructions are not automatically
-updated. The source changes remain uncommitted and unpublished. Evaluation
-artifacts ship in the package source but are not copied by preset import.
-
-## 0.19.8 — compaction review cases (unpublished working source)
-
-Skill Compaction preset 1.0.2 narrows discovery to compaction comparisons,
-standardizes evidence labels and makes the trial section conditional on trial
-authorization. Trial guidance stays inline because preset schema 1 does not
-import supporting resources. Three draft cases in the preset's `evals/cases.md`
-cover discovery, non-activation and no permitted reduction; they ship with the
-source but are not imported into agent instructions or behaviorally validated.
-
-No configuration migration is needed. After release, upgrade normally and
-review the preset before reimporting; existing copies do not update themselves.
-These local source changes remain uncommitted and unpublished.
-
-## 0.19.7 — compaction review refinements (unpublished working source)
-
-The local Skill Compaction preset is now 1.0.1. It distinguishes editorial
-shortening from capability-dependent cuts, permits unvalidated candidates with
-explicit assumptions, and includes a before/after example, change map and audit
-checklist. Agent Profiles supplies baseline/candidate instructions; a separately
-selected evaluation tool executes and grades A/B tasks. No evaluator is bundled
-or automatically run, and no effectiveness claim is made.
-
-No runtime or configuration migration is needed. Once this version is released,
-upgrade normally and inspect the preset before importing. Existing copied
-presets do not update automatically; review import conflicts before replacing
-local instructions. The source changes remain uncommitted and unpublished.
-
-## 0.19.6 — skill compaction preset (unpublished working source)
-
-The local Agent Profiles source now includes
-`examples/presets/skill-compaction/`: a `skill-compactor` role and a
-`skill-compaction` skill. This source change is not yet committed or released;
-do not assume it is available from npm or repository `main`.
-
-The skill prepares model-specific candidates by shortening familiar execution
-explanations while preserving triggers, decisions, local contracts, constraints
-and verification. It records capability assumptions and keeps candidates
-unvalidated until behavioral evaluation. It installs no model assignments and
-does not adopt variants automatically.
-
-From a checkout containing the new preset, inspect before importing:
-
-```sh
-node bin/agent-profiles.ts preset inspect examples/presets/skill-compaction --contents
-node bin/agent-profiles.ts preset import examples/presets/skill-compaction --root /path/to/project --role skill-compactor
-```
-
-No runtime or configuration migration is required. Existing projects are
-unchanged unless they explicitly import the preset. Once 0.19.6 is published,
-upgrade the package normally and inspect the preset under its installed
-`examples/presets/skill-compaction` directory before importing it. This is an
-instruction artifact, not a demonstrated compression result or a model rating.
+Adds the [Ponytail role preset](Ponytail-role-preset) with four MIT-licensed
+instruction skills, standalone agents.yaml and model-specific pinning guidance.
+No runtime, YAML schema, lock or bootstrap migration is required. Existing
+projects can keep their configuration and optionally inspect/import the preset.
+This source version does not itself imply an npm release.
 
 ## 0.19.4 — complete npm, MCP and security onboarding
 
@@ -343,9 +292,9 @@ entries. Keep the local resolver and project bootstrap even with MCP, because th
 server can connect after the first task begins. Start a fresh session and verify
 resolution before work, every required skill body, and the final context marker.
 On failure, stop role work until resolution succeeds. CLI checks alone do not
-verify host behavior; subagents and further failure scenarios remain tracked in
-[#82](https://github.com/guisam/Agent-Profiles/issues/82) and
-[#83](https://github.com/guisam/Agent-Profiles/issues/83).
+verify host behavior. Subagent delivery was observed in 0.23.1
+([#82](https://github.com/guisam/Agent-Profiles/issues/82)); failure scenarios
+were live-tested in 0.23.8 ([#83](https://github.com/guisam/Agent-Profiles/issues/83)).
 
 ## 0.19.3 — truncation-safe MCP startup instructions (#80)
 
@@ -389,8 +338,8 @@ From 0.19.3:
 
 No YAML, lock or store migration is needed. Lifecycle hooks for `/clear` and
 compaction are not installed; delivery after those events still depends on the
-agent following the bootstrap. Subagent delivery has bounded observations in 0.23.1: a subagent
-must call `resolve` itself, passing a role only when assigned
+agent following the bootstrap. A subagent must call `resolve` itself, passing a
+role only when one is assigned to it; see the 0.23.1 notes
 ([#82](https://github.com/guisam/Agent-Profiles/issues/82)).
 
 ## Source patch: 0.19.2 — published-package and MCP onboarding
@@ -969,3 +918,10 @@ verified; automated protocol, parity and no-write tests pass.
 The maintainer has not yet selected the beta numbering convention. No beta version is assigned by this policy. The application manifest is `0.13.0` (source; the latest npm release is `0.4.1`); package publication does not introduce a configuration migration.
 
 [Return to the documentation home](https://github.com/guisam/Agent-Profiles/wiki).
+
+## 0.19.6: Superpowers volunteer example
+
+Documentation/example patch only. No YAML, lock, store or bootstrap migration.
+Existing users need no configuration change. The experimental example is in the
+Git repository under examples/superpowers; it is not an installable Markdown preset.
+Use a disposable consumer and preserve the complete upstream resource tree.

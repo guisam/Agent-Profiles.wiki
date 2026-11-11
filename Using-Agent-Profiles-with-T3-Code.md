@@ -15,13 +15,13 @@ Use Node 24. Review existing instructions, skills, permissions and MCP entries
 before editing. The [agent-assisted setup prompt](https://github.com/guisam/Agent-Profiles/blob/main/docs/setup.md)
 is the recommended starting point for a new project.
 
-As of 2026-11-08, npm's latest published version is **0.19.4**. Repository source
+As of 2026-11-11, npm's latest published version is **0.23.9**. Repository source
 and examples may be newer; a source version bump is not a published release.
 
 After approving installation/configuration, run from the target project:
 
 ```sh
-npm install --save-dev --save-exact @guisam/agent-profiles@0.19.4
+npm install --save-dev --save-exact @guisam/agent-profiles@0.23.9
 npx --no agent-profiles init --agent claude --mcp
 npx --no agent-profiles doctor
 ```
