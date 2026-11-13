@@ -1,5 +1,81 @@
 # Versioning and upgrades
 
+## 0.31.0 — serve the installed visualizer app (unreleased)
+
+`visualize` serves `@guisam/agent-profiles-visualizer` instead of the built-in
+page when the project has it installed. To use it, install both packages as
+development dependencies and start `visualize` as before:
+
+```sh
+npm i -D @guisam/agent-profiles @guisam/agent-profiles-visualizer
+npx agent-profiles visualize --edit
+```
+
+Without the app installed, nothing changes. `--ui builtin` keeps the built-in
+page with the app installed. The API, session URL, edit rules and configuration
+are unchanged; no YAML, lock, store or bootstrap migration is needed. The app is
+served from the project's `node_modules`, so review it like any other
+development dependency.
+
+## 0.30.0 — bind library versions and replace variants (unreleased)
+
+With `visualize --edit`, a library version the project does not bind yet can be
+bound and added to a role. Skills that share a SKILL.md `name` are treated as
+variants: for a package skill the role already lists, the page previews replacing
+it for the selected host × model × role (the same change as `agent-profiles update`)
+and applies it after you confirm. The trust policy is checked before anything is
+written; configuration v3 bindings pin the release revision.
+
+No YAML, lock-format, store or bootstrap migration is needed. Restart the visualizer
+from the upgraded runtime with `--edit`. Review the written `agents.yaml`, any new
+`assignments` rule and the refreshed locks like any other configuration change.
+
+## 0.29.0 — configuration edits from the visualizer (unreleased)
+
+Start the visualizer with `--edit` to add or remove role skills and add models,
+families and roles from the page. Without `--edit` it stays read-only, as before.
+Edits are written to the layer that owns them: the project `agents.yaml`, or the
+adapter `agents.yaml` for adapter roles and adapter skills. Locks are refreshed
+from the local store after each edit. Nothing is signed or downloaded.
+
+No YAML, lock-format, store or bootstrap migration is needed. Upgrade the runtime
+that launches the visualizer and restart it with `--edit` when you want to edit.
+Commit or review the written `agents.yaml` and lock files as you would any other
+configuration change.
+
+## 0.28.0 — side-by-side skill comparison (unreleased)
+
+Each skill library row has **Set as left** and **Set as right** buttons for the
+comparison. **View → Side by side, full files** shows every file of both skills,
+unchanged files and lines included, aligned line by line. `api/compare` adds an
+`aligned` field. Existing fields are unchanged.
+
+No YAML, lock-format, store or bootstrap migration is needed. Restart the
+visualizer from the upgraded runtime and reload the page.
+
+## 0.27.0 — skill library panel (unreleased)
+
+The visualizer page adds a **Skill library** panel. It loads on request, lists
+library and project-local skills with search and filters, compares any two of
+them file by file, and previews a role that uses a skill. Missing versions,
+digests and evidence are shown as unknown or untested. Nothing is written.
+
+No YAML, lock-format, store or bootstrap migration is needed. Upgrade the runtime
+that launches the visualizer, restart it and reload the page. See
+[Live visualizer](Live-visualizer).
+
+## 0.26.0 — skill catalog and comparison API (unreleased)
+
+The visualizer serves two new read-only endpoints under its session URL:
+`api/skills` lists library skill packages and project-local skills with their
+role usage, and `api/compare?left=…&right=…` compares any two of them file by
+file. Missing versions, digests and evaluation evidence are shown as unknown or
+untested. The browser page is unchanged in this version.
+
+No YAML, lock-format, store or bootstrap migration is needed. Upgrade the runtime
+that launches the visualizer and restart it to get the new endpoints. See
+[Live visualizer](Live-visualizer) and `docs/visualize.md` for selectors.
+
 ## 0.25.2 - status-skill CI fixes (unreleased)
 
 Update the protocol installation fixture for the bundled skill files and isolate
