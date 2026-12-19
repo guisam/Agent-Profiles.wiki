@@ -362,3 +362,5 @@ Credit: Matt Pocock for retro and writing-for-agents; Jesse Vincent/obra for
 Superpowers; Nikolay Petrov (@napetrov) and Intel's dokimi for the knowledge
 probes that helped nominate the companion's candidates. Behavioral findings
 belong to the companion experiments. No endorsement is implied.
+
+See the [Superpowers maintainer pilot](Superpowers-maintainer-pilot) for a read-only upstream review before changing any candidate.
