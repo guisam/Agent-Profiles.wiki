@@ -355,6 +355,68 @@ switching from GPT-6.3 Astra to 6.2 Astra and back refreshed the profile and
 required skill on the next task. A same-model follow-up reused the context.
 This test did not exercise the T3 picker.
 
+### Opt-in Gemini request delivery
+
+Use this mode for model-specific instructions in a trusted project. Starting
+with 0.47.0, AP can resolve the outgoing model on every Gemini
+[BeforeModel request](https://geminicli.com/docs/hooks/reference/), including
+tool continuations. The request model ID can differ from the picker label. It
+cannot prove which backend ultimately served the response.
+
+1. Use Node 24 and a trusted AP installation outside the project. After
+   publication, one option is `npm install -g @guisam/agent-profiles@0.47.0`.
+   Run the external executable directly. Keep the project's AP configuration,
+   profiles, roles, trust policy and lock. Declare each exact request model
+   under `models`. Run `agent-profiles install` if package pins need locking.
+2. Close Gemini. Remove only the managed Agent Profiles section of `GEMINI.md`
+   (including its markers) and disable the AP MCP server for this workspace.
+   Keep unrelated settings. Running `init --agent gemini` again restores the
+   bootstrap and conflicts with request delivery.
+3. From the project root, check each model and generate the settings. Substitute
+   your own IDs. Include the same `--role`, repeatable `--skill` and `--store`
+   options on each command when needed.
+
+```sh
+agent-profiles gemini-hook --root . --model gemini-3.8-flash
+agent-profiles gemini-hook --root . --model gemini-3.5-flash-lite
+agent-profiles gemini-hook --root .
+```
+
+The model check prints the profile, role, lock status and loaded versions
+without bodies. The last command prints JSON and writes nothing. Merge its
+`BeforeModel` entry into the project's `.gemini/settings.json` once. Review the
+absolute executable paths and locally generated configuration argument.
+Keep it local to this machine. Never install the snippet globally or combine
+it with another hook that rewrites the same request.
+
+Start a **fresh session at the project root**. Check `/hooks` for
+`agent-profiles-request` and verify its execution before relying on it.
+The launcher passes only the fixed settings and model to the resolver.
+It prepends the fresh context to the outgoing user text and leaves the
+original transcript alone. Only required and explicitly selected instruction
+skills are delivered. Every call adds local process time and input tokens.
+Use the normal integration for native skills. Multimodal requests, subagents
+and automatic provider fallback have not been verified.
+
+**If blocked, stop and start a new session after fixing the problem.**
+Gemini can retain a denied prompt and report a successful exit with zero
+model tokens. Use the model check above, `doctor` and Gemini diagnostics.
+Unknown IDs, invalid locks, withheld packages, unsupported messages and
+worker failures stop delivery. AP creates an empty file named by a hash
+of the session ID under the user's `.agent-profiles/blocked-gemini-sessions`
+directory before resolution. It removes the file on success. A retained
+marker prevents reuse after failure. AP does not log prompts.
+
+The launcher limits input and output to 4 MiB each and gives the worker
+8.5 seconds. The shell requests a block if the launcher fails to start.
+A disabled hook, host timeout, unreadable event or missing launcher can
+prevent AP from recording a failed session. Treat any hook error as a
+reason to discard the session. This feature cannot enforce host permissions.
+
+To roll back, remove only `agent-profiles-request` from project settings,
+restore the previous bootstrap and MCP configuration if used, and start a
+new session. Existing session history is unchanged.
+
 ### Resolve skills in Gemini CLI
 
 With Agent Profiles 0.44.0 or later installed in your project, initialize the Gemini adapter.
@@ -388,7 +450,7 @@ the outgoing request model differed from the startup selection. Gemini also
 kept a blocked prompt and answered it on the next turn. A temporary
 `BeforeModel` hook refreshed the profile and required skill in both directions,
 but Gemini continued with stale behavior when the hook could not start.
-This experiment is not part of the installed adapter.
+The opt-in hook above adds a separate launcher to handle worker failures.
 
 **After a Gemini model switch**, verify the active profile and skill version.
 In an [interactive test](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899759757), Gemini CLI 0.60.0
