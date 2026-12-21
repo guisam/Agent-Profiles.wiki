@@ -319,6 +319,16 @@ permission prompts and auto mode may reject rewritten inputs.
 Run `npx --no agent-profiles init --agent claude --no-mcp` to return to shell
 bootstrap and remove the model hook installed by AP.
 
+Verified interactively on Windows with Claude Code 2.1.353 and the packed
+0.46.0 build. After workspace trust, Claude Code loaded the project hook
+automatically. In one auto-mode session, switching from Sonnet 5.5 to Haiku 5.5
+changed the test profile from `autonomous` to `scaffolded` on the next call.
+Both tools received empty arguments. The server was configured explicitly.
+After switching, call `resolve` again to refresh instructions. The switch
+itself was not tested as a trigger. The interactive `/model` command can
+also save the selection for future sessions, even with project-only settings.
+[Validation details](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899409430).
+
 ### Resolve skills in Codex MCP
 
 With Agent Profiles 0.45.0 or later, start the server with `--host codex`
