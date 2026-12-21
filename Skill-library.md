@@ -324,8 +324,15 @@ Verified interactively on Windows with Claude Code 2.1.353 and the packed
 automatically. In one auto-mode session, switching from Sonnet 5.5 to Haiku 5.5
 changed the test profile from `autonomous` to `scaffolded` on the next call.
 Both tools received empty arguments. The server was configured explicitly.
-After switching, call `resolve` again to refresh instructions. The switch
-itself was not tested as a trigger. The interactive `/model` command can
+In a [separate round-trip test](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899611152), Claude called
+`resolve` on the first ordinary task after each switch without prompting.
+Sonnet → Haiku → Sonnet selected versions 1 → 2 → 1 of the same required
+skill. Both the profile and skill markers appeared in each answer.
+A same-model follow-up reused the current context.
+
+This depends on Claude following the bootstrap. The hook runs when a tool
+is called. If you do not see a fresh resolution after switching, ask Claude
+to run `resolve` before continuing. The interactive `/model` command can
 also save the selection for future sessions, even with project-only settings.
 [Validation details](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899409430).
 
