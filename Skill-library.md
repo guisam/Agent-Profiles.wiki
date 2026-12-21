@@ -350,6 +350,11 @@ When absent, AP follows the usual explicit or default routing rules.
 If the reported ID contradicts a binding or argument, check the selection
 before retrying. See [Codex turn identity](https://github.com/guisam/Agent-Profiles/blob/main/docs/mcp.md#codex-turn-identity).
 
+In a [Codex CLI 0.173.0 app-server test](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899759757),
+switching from GPT-6.3 Astra to 6.2 Astra and back refreshed the profile and
+required skill on the next task. A same-model follow-up reused the context.
+This test did not exercise the T3 picker.
+
 ### Resolve skills in Gemini CLI
 
 With Agent Profiles 0.44.0 or later installed in your project, initialize the Gemini adapter.
@@ -376,6 +381,14 @@ in Gemini. For example, append `"--model", "gemini-3.5-flash", "--identity-sourc
 to the server's args. Restart the server and start a new session when
 changing that selection. A binding records your choice. AP cannot observe
 provider fallback or automatic model switches.
+
+**After a Gemini model switch**, verify the active profile and skill version.
+In an [interactive test](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899759757), Gemini CLI 0.60.0
+kept the previous model’s instructions. Asking for a refresh without an ID
+still selected the default. With an unbound server, explicitly supply the
+selected model and `identitySource: "user"` to `resolve` after each switch.
+This records your selection. The picker and usage summary disagreed on the
+Flash version in this test.
 
 **For automatic routing**, leave the server model unbound. Without an exact
 reported ID the default applies. In the Gemini CLI 0.60.0 pilot, the CLI
