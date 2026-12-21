@@ -382,6 +382,14 @@ to the server's args. Restart the server and start a new session when
 changing that selection. A binding records your choice. AP cannot observe
 provider fallback or automatic model switches.
 
+**For model-sensitive tasks, start a fresh session after switching or after
+a blocked request.** In a [Gemini CLI 0.74.1 experiment](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899876109),
+the outgoing request model differed from the startup selection. Gemini also
+kept a blocked prompt and answered it on the next turn. A temporary
+`BeforeModel` hook refreshed the profile and required skill in both directions,
+but Gemini continued with stale behavior when the hook could not start.
+This experiment is not part of the installed adapter.
+
 **After a Gemini model switch**, verify the active profile and skill version.
 In an [interactive test](https://github.com/guisam/Agent-Profiles/issues/146#issuecomment-7899759757), Gemini CLI 0.60.0
 kept the previous model’s instructions. Asking for a refresh without an ID
